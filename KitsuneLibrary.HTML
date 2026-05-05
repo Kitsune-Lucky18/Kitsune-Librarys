@@ -1,0 +1,154 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Kitsune Library Docs</title>
+
+<style>
+body {
+    margin:0;
+    font-family:sans-serif;
+    background:#0f0f14;
+    color:white;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width:220px;
+    height:100vh;
+    background:#1a1a22;
+    position:fixed;
+    padding:15px;
+}
+
+.sidebar h2 {
+    color:#ff7a4d;
+}
+
+.sidebar button {
+    width:100%;
+    margin:5px 0;
+    padding:10px;
+    background:#222;
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+
+/* CONTENT */
+.content {
+    margin-left:240px;
+    padding:20px;
+}
+
+/* CODE */
+.code {
+    background:#111;
+    padding:15px;
+    border-radius:10px;
+    margin-top:10px;
+    font-family:monospace;
+}
+
+/* CARD */
+.card {
+    background:#1a1a22;
+    padding:15px;
+    border-radius:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>🦊 Kitsune</h2>
+
+    <button onclick="show('window')">CreateWindow</button>
+    <button onclick="show('button')">CreateButton</button>
+    <button onclick="show('toggle')">CreateToggle</button>
+    <button onclick="show('premium')">🔒 Premium</button>
+</div>
+
+<div class="content">
+
+<div id="window" class="page">
+<h2>CreateWindow</h2>
+
+<div class="card">
+<p>Membuat window utama UI</p>
+
+<div class="code">
+local Window = Kitsune:CreateWindow({
+    Name = "Kitsune Hub",
+    Theme = "Dark"
+})
+</div>
+
+</div>
+</div>
+
+<div id="button" class="page" style="display:none;">
+<h2>CreateButton</h2>
+
+<div class="card">
+<p>Membuat tombol</p>
+
+<div class="code">
+local Button = Tab:CreateButton({
+   Name = "Button Example",
+   Callback = function()
+      print("clicked")
+   end
+})
+</div>
+
+</div>
+</div>
+
+<div id="toggle" class="page" style="display:none;">
+<h2>CreateToggle</h2>
+
+<div class="card">
+<p>Membuat toggle</p>
+
+<div class="code">
+Kitsune:CreateToggle(section, {
+   Name = "Auto Farm",
+   Callback = function(v)
+      print(v)
+   end
+})
+</div>
+
+</div>
+</div>
+
+<div id="premium" class="page" style="display:none;">
+<h2>🔒 Premium Feature</h2>
+
+<div class="card">
+<p>Harus beli Gamepass 500R$</p>
+
+<button onclick="buy()">Buy Premium</button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+function show(id){
+    document.querySelectorAll(".page").forEach(p => p.style.display="none")
+    document.getElementById(id).style.display="block"
+}
+
+function buy(){
+    window.open("https://www.roblox.com/game-pass/1823359225/Buy-Here")
+}
+</script>
+
+</body>
+</html>
+```
